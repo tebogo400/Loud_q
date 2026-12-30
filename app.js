@@ -18,13 +18,7 @@ const passwordInput = document.querySelector('#password')
 const status = document.querySelector('#auth-status')
 const signOutButton = document.querySelector('#sign-out')
 
-document.querySelector('#sign-in').addEventListener('click', async () => {
-  const { error } = await supabase.auth.signInWithPassword({
-    email: emailInput.value,
-    password: passwordInput.value,
-  })
 
-  status.textContent = error ? error.message : 'Signed in.'
 })
 
 document.querySelector('#sign-up').addEventListener('click', async () => {
