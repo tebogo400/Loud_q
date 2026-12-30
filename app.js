@@ -2,7 +2,7 @@ import { SUPABASE_ANON_KEY, SUPABASE_URL } from "./supabase/config.js";
 
 const POST_BUCKET = "loudq-posts";
 const VOICE_BUCKET = "loudq-voice";
-const MAX_POST_MEDIA_SIZE = 100 * 1024 * 1024;
+const MAX_POST_MEDIA_SIZE = 50 * 1024 * 1024;
 const MAX_VOICE_SIZE = 20 * 1024 * 1024;
 const configured = SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 20;
 
@@ -536,7 +536,7 @@ async function startConversation(otherUserId) {
     }
   }
   const { data: conversation, error: conversationError } = await supabase.from("conversations")
-    .insert({})
+    .insert({ created_by: currentUser.id })
     .select("id")
     .single();
   if (conversationError) {
@@ -780,21 +780,22 @@ recordButton.addEventListener("click", async () => {
     recordingStream = await navigator.mediaDevices.getUserMedia({ audio: true });
     const mimeType = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4"]
       .find((type) => MediaRecorder.isTypeSupported(type));
-    recorder = new MediaRecorder(recordingStream, mimeType ? { mimeType } : undefined);
+    const activeRecorder = new MediaRecorder(recordingStream, mimeType ? { mimeType } : undefined);
+    recorder = activeRecorder;
     const chunks = [];
-    recorder.addEventListener("dataavailable", (event) => {
+    activeRecorder.addEventListener("dataavailable", (event) => {
       if (event.data.size) chunks.push(event.data);
     });
-    recorder.addEventListener("stop", async () => {
+    activeRecorder.addEventListener("stop", async () => {
       recordingStream?.getTracks().forEach((track) => track.stop());
       recordingStream = null;
       recordButton.classList.remove("recording");
       recordButton.setAttribute("aria-label", "Record voice note");
       recordingStatus.hidden = true;
-      const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+      const blob = new Blob(chunks, { type: activeRecorder.mimeType || "audio/webm" });
       await sendVoiceNote(blob);
     }, { once: true });
-    recorder.start();
+    activeRecorder.start();
     recordButton.classList.add("recording");
     recordButton.setAttribute("aria-label", "Stop and send voice note");
     recordingStatus.textContent = "Recording… tap the microphone again to stop and send.";

@@ -11,7 +11,7 @@ A mobile-first, installable social PWA for accounts, photo/video posts, likes, c
 5. In **Authentication → URL Configuration**, set the site URL to your published app URL and add that same URL to the redirect allow list.
 6. Enable email/password sign-in in **Authentication → Sign In / Providers**.
 
-Supabase's free tier is enough to get started. The project keeps accounts, posts, follows, comments, and messages online; uploaded post media and voice notes live in Supabase Storage. Review your Supabase storage and bandwidth limits before inviting many users.
+Supabase's free tier is enough to get started. The project keeps accounts, posts, follows, comments, and messages online; uploaded post media and voice notes live in Supabase Storage. Post media is capped at 50 MB and voice notes at 20 MB. Review your Supabase storage and bandwidth limits before inviting many users.
 
 ## Run locally
 

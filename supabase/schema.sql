@@ -42,6 +42,7 @@ create table if not exists public.comments (
 
 create table if not exists public.conversations (
   id uuid primary key default gen_random_uuid(),
+  created_by uuid not null references public.profiles (id) on delete cascade,
   created_at timestamptz not null default now()
 );
 
@@ -175,10 +176,10 @@ create policy "Members read conversations"
   on public.conversations for select to authenticated
   using (public.is_conversation_member(id));
 create policy "Signed-in users create conversations"
-  on public.conversations for insert to authenticated with check (true);
-create policy "Members delete conversations they belong to"
+  on public.conversations for insert to authenticated with check (created_by = (select auth.uid()));
+create policy "Conversation creators delete their conversations"
   on public.conversations for delete to authenticated
-  using (public.is_conversation_member(id));
+  using (created_by = (select auth.uid()));
 
 create policy "Members read conversation membership"
   on public.conversation_members for select to authenticated
@@ -188,9 +189,9 @@ create policy "Conversation creator can add members"
   with check (
     user_id = (select auth.uid())
     or exists (
-      select 1 from public.conversation_members own_member
-      where own_member.conversation_id = conversation_members.conversation_id
-        and own_member.user_id = (select auth.uid())
+      select 1 from public.conversations
+      where id = conversation_members.conversation_id
+        and created_by = (select auth.uid())
     )
   );
 
@@ -206,7 +207,7 @@ create policy "Members send messages as themselves"
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values
-  ('loudq-posts', 'loudq-posts', true, 104857600, array['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'video/mp4', 'video/webm', 'video/quicktime']),
+  ('loudq-posts', 'loudq-posts', true, 52428800, array['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'video/mp4', 'video/webm', 'video/quicktime']),
   ('loudq-voice', 'loudq-voice', false, 20971520, array['audio/webm', 'audio/ogg', 'audio/mp4', 'audio/mpeg', 'audio/wav'])
 on conflict (id) do update set
   public = excluded.public,
