@@ -1,660 +1,160 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>LOUD Q</title>
-<link rel="manifest" href="manifest.json">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif;padding-bottom:75px}
-header{padding:20px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252525;position:sticky;top:0;background:#080808;z-index:5}
-.logo{font-size:27px;font-weight:900;letter-spacing:-1px}
-.logo span{color:#ff263b}
-.icon{font-size:23px;background:none;border:0;color:white}
-.tagline{color:#999;font-size:10px;letter-spacing:2px;margin-top:4px}
-h2{font-size:19px;margin:20px 16px 12px}
-.stories{display:flex;gap:15px;overflow-x:auto;padding:12px 15px;border-bottom:1px solid #222}
-.story{text-align:center;min-width:61px;font-size:11px;color:#ccc}
-.circle{width:57px;height:57px;border-radius:50%;border:3px solid #ff263b;display:grid;place-items:center;font-size:23px;margin:auto auto 7px;background:#222}
-.post{margin:15px 12px;background:#151515;border-radius:13px;overflow:hidden;border:1px solid #292929}
-.posthead{display:flex;align-items:center;padding:13px;gap:10px}
-.avatar{width:38px;height:38px;border-radius:50%;background:#ff263b;display:grid;place-items:center;font-weight:bold}
-.username{font-weight:bold;font-size:13px}
-.handle{font-size:11px;color:#999;margin-top:3px}
-.follow{margin-left:auto;background:none;border:1px solid #ff263b;color:#ff4657;border-radius:20px;padding:7px 13px}
-.postimage{height:240px;background:linear-gradient(145deg,#31040b,#a20e24,#17070a);display:grid;place-items:center;font-size:48px;font-weight:900}
-.postimage span{color:white;text-shadow:0 3px 10px #000}
-.posttext{padding:12px 14px;font-size:13px;color:#ddd}
-.actions{display:flex;gap:20px;padding:0 14px 14px}
-.actions button{background:none;border:0;color:white;font-size:21px}
-.actions small{font-size:12px}
-nav{position:fixed;bottom:0;left:0;width:100%;background:#101010;border-top:1px solid #292929;display:flex;justify-content:space-around;padding:11px 2px calc(11px + env(safe-area-inset-bottom));z-index:10}
-nav button{background:none;border:0;color:#999;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
-nav button b{font-size:22px}
-nav button.active{color:#ff263b}
-.screen{display:none}
-.screen.active{display:block}
-.hero{margin:20px 15px;padding:24px 18px;background:linear-gradient(135deg,#340610,#111);border:1px solid #6b1422;border-radius:15px}
-.hero h1{font-size:32px;margin:0}
-.hero p{color:#ccc;font-size:12px;letter-spacing:2px}
-.red{color:#ff263b}
-.actionbtn{background:#ff263b;color:white;border:0;border-radius:22px;padding:12px 20px;font-weight:bold}
-.video{height:65vh;min-height:350px;margin:12px;border-radius:15px;background:linear-gradient(160deg,#390813,#111,#7d1022);display:flex;flex-direction:column;justify-content:flex-end;padding:20px}
-.video button{background:none;border:0;color:white;font-size:25px;text-align:left}
-.field{margin:12px 15px;padding:13px;background:#191919;border:1px solid #333;border-radius:10px;color:white;width:calc(100% - 30px)}
-.chat{padding:17px;border-bottom:1px solid #292929;display:flex;gap:12px;align-items:center}
-.profile{text-align:center;padding:30px 15px}
-.profile .avatar{width:85px;height:85px;font-size:30px;margin:auto auto 15px}
-.stats{display:flex;justify-content:space-around;margin:25px 0}
-.stats strong{display:block;font-size:19px}
-.stats small{color:#999}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="LOUD Q - share your world, discover people, and be heard.">
+  <title>LOUD Q</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-<div>
-<div class="logo">LOUD <span>Q.</span></div>
-<div class="tagline">YOUR WORLD. YOUR VOICE. BE LOUD.</div>
-</div>
-<button class="icon" onclick="show('messages')">✉</button>
-</header>
+  <header>
+    <button class="brand" type="button" data-screen="home" aria-label="Go to home">
+      <span class="logo">LOUD <span>Q.</span></span>
+      <span class="tagline">YOUR WORLD. YOUR VOICE. BE LOUD.</span>
+    </button>
+    <div class="header-actions">
+      <button id="installButton" class="icon-button install-button" type="button">Install</button>
+      <button id="accountButton" class="icon-button" type="button" hidden>Sign out</button>
+      <button class="icon-button" type="button" data-screen="messages" aria-label="Open messages">&#9993;</button>
+    </div>
+  </header>
 
-<main>
-<section id="home" class="screen active">
-<div class="stories">
-<div class="story"><div class="circle">＋</div>Your story</div>
-<div class="story"><div class="circle">🔥</div>Alex</div>
-<div class="story"><div class="circle">😎</div>Mike</div>
-<div class="story"><div class="circle">💃</div>Sara</div>
-<div class="story"><div class="circle">🎧</div>Jay</div>
-<div class="story"><div class="circle">⭐</div>Chris</div>
-</div>
-<h2>What's happening? <span class="red">●</span></h2>
-<div class="post">
-<div class="posthead"><div class="avatar">L</div><div><div class="username">LOUD Q</div><div class="handle">@official_loudq</div></div><button class="follow">Follow</button></div>
-<div class="postimage"><span>BE LOUD.</span></div>
-<div class="posttext">Your world. Your voice. Your moment. Welcome to LOUD Q! 🔥</div>
-<div class="actions"><button onclick="like(this)">♡ <small>Like</small></button><button onclick="alert('Comments coming soon!')">♧ <small>Comment</small></button><button onclick="share()">↗ <small>Share</small></button></div>
-</div>
-<div class="post">
-<div class="posthead"><div class="avatar">A</div><div><div class="username">Alex Morgan</div><div class="handle">@alexm</div></div><button class="follow">Follow</button></div>
-<div class="postimage">🌍</div>
-<div class="posttext">Life is too short to stay silent. Make your voice heard! 🔥</div>
-<div class="actions"><button onclick="like(this)">♡ <small>Like</small></button><button onclick="alert('Comments coming soon!')">♧ <small>Comment</small></button><button onclick="share()">↗ <small>Share</small></button></div>
-</div>
-</section>
+  <section id="authGate" class="auth-gate" hidden>
+    <div class="auth-card">
+      <div class="auth-mark">LOUD <span>Q.</span></div>
+      <div id="setupNotice" class="setup-notice" hidden>
+        <h1>Connect LOUD Q</h1>
+        <p>To activate accounts, shared posts, media uploads, and live messaging, connect a free Supabase project.</p>
+        <ol>
+          <li>Create a project at <a href="https://supabase.com/dashboard" target="_blank" rel="noreferrer">supabase.com/dashboard</a>.</li>
+          <li>In SQL Editor, run the included <code>supabase/schema.sql</code>.</li>
+          <li>Copy the Project URL and publishable anon key from Project Settings &rarr; API.</li>
+          <li>Paste those two public values into <code>supabase/config.js</code>, then publish the updated app.</li>
+        </ol>
+        <p class="auth-help">Never use or share a service-role key in the app.</p>
+      </div>
+      <div id="authFormPanel" hidden>
+        <h1 id="authTitle">Welcome to LOUD Q</h1>
+        <p id="authMessage" class="auth-help">Sign in to share your voice.</p>
+        <form id="authForm">
+          <label id="authNameField" hidden>Name<input id="authName" type="text" maxlength="40" autocomplete="name"></label>
+          <label id="authUsernameField" hidden>Username<input id="authUsername" type="text" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" autocomplete="username"></label>
+          <label>Email<input id="authEmail" type="email" autocomplete="email" required></label>
+          <label>Password<input id="authPassword" type="password" minlength="8" autocomplete="current-password" required></label>
+          <button id="authSubmit" class="action-button" type="submit">Sign in</button>
+        </form>
+        <button id="authModeButton" class="text-button" type="button">Create an account</button>
+      </div>
+    </div>
+  </section>
 
-<section id="reels" class="screen">
-<h2>LOUD <span class="red">REELS</span></h2>
-<div class="video"><div style="font-size:55px">▶</div><h2>Short videos. BIG energy.</h2><p>Discover what's trending.</p><button onclick="like(this)">♡ Like</button></div>
-</section>
+  <main>
+    <section id="home" class="screen active" aria-label="Home">
+      <div class="stories" id="stories"></div>
+      <div class="feed-heading">
+        <h2>What's happening? <span class="red-dot"></span></h2>
+        <button id="createPostButton" class="create-button" type="button">Create post</button>
+      </div>
+      <div id="feed"></div>
+    </section>
 
-<section id="explore" class="screen">
-<h2>Discover <span class="red">LOUD Q</span></h2>
-<input class="field" placeholder="Search people, hashtags, posts...">
-<div class="hero"><h1>🔥 TRENDING</h1><p>#LOUDQ &nbsp; #BELOUD &nbsp; #YOURWORLD</p></div>
-<h2>Explore the world</h2>
-<div class="postimage">🌍</div>
-</section>
+    <section id="reels" class="screen" aria-label="Reels">
+      <h2>LOUD <span class="red">REELS</span></h2>
+      <div class="reel-card">
+        <div class="reel-play">&#9654;</div>
+        <div>
+          <h2>Short videos. BIG energy.</h2>
+          <p>Discover what is trending.</p>
+        </div>
+      </div>
+    </section>
 
-<section id="messages" class="screen">
-<h2>Your <span class="red">Messages</span></h2>
-<input class="field" placeholder="Search conversations...">
-<div class="chat"><div class="avatar">A</div><div><b>Alex Morgan</b><div class="handle">Start a conversation</div></div></div>
-<div class="chat"><div class="avatar">S</div><div><b>Sara</b><div class="handle">Start a conversation</div></div></div>
-<div class="chat"><div class="avatar">J</div><div><b>Jay</b><div class="handle">Start a conversation</div></div></div>
-<p style="padding:15px;color:#888;font-size:12px">Messaging will be connected to user accounts in a later development stage.</p>
-</section>
+    <section id="explore" class="screen" aria-label="Explore">
+      <h2>Discover <span class="red">LOUD Q</span></h2>
+      <input id="searchInput" class="field" type="search" placeholder="Search people, hashtags, posts..." autocomplete="off">
+      <div class="trending-card">
+        <h1><span aria-hidden="true">&#128293;</span> TRENDING</h1>
+        <p>#LOUDQ &nbsp; #BELOUD &nbsp; #YOURWORLD</p>
+      </div>
+      <h2>Explore the world</h2>
+      <div id="searchResults" class="search-results"></div>
+    </section>
 
-<section id="profile" class="screen">
-<div class="profile">
-<div class="avatar">Q</div>
-<h2 style="margin:10px">Your LOUD Q Profile</h2>
-<p style="color:#999">@yourusername</p>
-<div class="stats">
-<div><strong>0</strong><small>Posts</small></div>
-<div><strong>0</strong><small>Followers</small></div>
-<div><strong>0</strong><small>Following</small></div>
-</div>
-<button class="actionbtn" onclick="alert('Profile editing coming soon!')">EDIT PROFILE</button>
-</div>
-</section>
-</main>
+    <section id="messages" class="screen" aria-label="Messages">
+      <h2>Your <span class="red">Messages</span></h2>
+      <input id="conversationSearch" class="field" type="search" placeholder="Search conversations..." autocomplete="off">
+      <div id="conversationList"></div>
+      <div id="chatPanel" class="chat-panel" hidden>
+        <button id="closeChat" class="back-button" type="button" aria-label="Back to conversations">&larr;</button>
+        <h3 id="chatName"></h3>
+        <div id="chatMessages" class="chat-messages"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" type="text" placeholder="Write a message..." autocomplete="off" required>
+          <button type="submit">Send</button>
+          <button id="recordVoiceButton" class="record-button" type="button" aria-label="Record voice note">&#127908;</button>
+        </form>
+        <div id="recordingStatus" class="recording-status" hidden></div>
+      </div>
+    </section>
 
-<nav>
-<button class="active" onclick="show('home',this)"><b>⌂</b>Home</button>
-<button onclick="show('reels',this)"><b>▶</b>Reels</button>
-<button onclick="show('explore',this)"><b>⌕</b>Explore</button>
-<button onclick="show('messages',this)"><b>✉</b>Messages</button>
-<button onclick="show('profile',this)"><b>◉</b>Profile</button>
-</nav>
+    <section id="profile" class="screen" aria-label="Profile">
+      <div class="profile">
+        <div id="profileAvatar" class="profile-avatar">Q</div>
+        <h2 id="profileName">Your LOUD Q Profile</h2>
+        <p id="profileHandle" class="handle">@yourusername</p>
+        <div class="stats">
+          <div><strong id="postCount">0</strong><small>Posts</small></div>
+          <div><strong id="followerCount">0</strong><small>Followers</small></div>
+          <div><strong id="followingCount">0</strong><small>Following</small></div>
+        </div>
+        <button id="editProfileButton" class="action-button" type="button">EDIT PROFILE</button>
+      </div>
+    </section>
+  </main>
 
-<script>
-function show(id,btn){
-document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
-else document.querySelectorAll('nav button')[0].classList.add('active');
-window.scrollTo(0,0);
-}
-function like(btn){
-if(btn.dataset.liked){
-btn.innerHTML='♡ <small>Like</small>';
-delete btn.dataset.liked;
-}else{
-btn.innerHTML='❤️ <small>Liked</small>';
-btn.dataset.liked='yes';
-}
-}
-function share(){
-if(navigator.share){
-navigator.share({title:'LOUD Q',text:'Your world. Your voice. Be loud!'});
-}else{
-alert('LOUD Q - Your world. Your voice. Be loud!');
-}
-}
-</script>
-</body>
-</html>
+  <nav aria-label="Main navigation">
+    <button class="active" type="button" data-screen="home"><b>&#8962;</b><span>Home</span></button>
+    <button type="button" data-screen="reels"><b>&#9654;</b><span>Reels</span></button>
+    <button type="button" data-screen="explore"><b>&#8981;</b><span>Explore</span></button>
+    <button type="button" data-screen="messages"><b>&#9993;</b><span>Messages</span></button>
+    <button type="button" data-screen="profile"><b>&#9673;</b><span>Profile</span></button>
+  </nav>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>LOUD Q</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif;padding-bottom:75px}
-header{padding:20px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252525;position:sticky;top:0;background:#080808;z-index:5}
-.logo{font-size:27px;font-weight:900;letter-spacing:-1px}
-.logo span{color:#ff263b}
-.icon{font-size:23px;background:none;border:0;color:white}
-.tagline{color:#999;font-size:10px;letter-spacing:2px;margin-top:4px}
-h2{font-size:19px;margin:20px 16px 12px}
-.stories{display:flex;gap:15px;overflow-x:auto;padding:12px 15px;border-bottom:1px solid #222}
-.story{text-align:center;min-width:61px;font-size:11px;color:#ccc}
-.circle{width:57px;height:57px;border-radius:50%;border:3px solid #ff263b;display:grid;place-items:center;font-size:23px;margin:auto auto 7px;background:#222}
-.post{margin:15px 12px;background:#151515;border-radius:13px;overflow:hidden;border:1px solid #292929}
-.posthead{display:flex;align-items:center;padding:13px;gap:10px}
-.avatar{width:38px;height:38px;border-radius:50%;background:#ff263b;display:grid;place-items:center;font-weight:bold}
-.username{font-weight:bold;font-size:13px}
-.handle{font-size:11px;color:#999;margin-top:3px}
-.follow{margin-left:auto;background:none;border:1px solid #ff263b;color:#ff4657;border-radius:20px;padding:7px 13px}
-.postimage{height:240px;background:linear-gradient(145deg,#31040b,#a20e24,#17070a);display:grid;place-items:center;font-size:48px;font-weight:900}
-.postimage span{color:white;text-shadow:0 3px 10px #000}
-.posttext{padding:12px 14px;font-size:13px;color:#ddd}
-.actions{display:flex;gap:20px;padding:0 14px 14px}
-.actions button{background:none;border:0;color:white;font-size:21px}
-.actions small{font-size:12px}
-nav{position:fixed;bottom:0;left:0;width:100%;background:#101010;border-top:1px solid #292929;display:flex;justify-content:space-around;padding:11px 2px calc(11px + env(safe-area-inset-bottom));z-index:10}
-nav button{background:none;border:0;color:#999;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
-nav button b{font-size:22px}
-nav button.active{color:#ff263b}
-.screen{display:none}
-.screen.active{display:block}
-.hero{margin:20px 15px;padding:24px 18px;background:linear-gradient(135deg,#340610,#111);border:1px solid #6b1422;border-radius:15px}
-.hero h1{font-size:32px;margin:0}
-.hero p{color:#ccc;font-size:12px;letter-spacing:2px}
-.red{color:#ff263b}
-.actionbtn{background:#ff263b;color:white;border:0;border-radius:22px;padding:12px 20px;font-weight:bold}
-.video{height:65vh;min-height:350px;margin:12px;border-radius:15px;background:linear-gradient(160deg,#390813,#111,#7d1022);display:flex;flex-direction:column;justify-content:flex-end;padding:20px}
-.video button{background:none;border:0;color:white;font-size:25px;text-align:left}
-.field{margin:12px 15px;padding:13px;background:#191919;border:1px solid #333;border-radius:10px;color:white;width:calc(100% - 30px)}
-.chat{padding:17px;border-bottom:1px solid #292929;display:flex;gap:12px;align-items:center}
-.profile{text-align:center;padding:30px 15px}
-.profile .avatar{width:85px;height:85px;font-size:30px;margin:auto auto 15px}
-.stats{display:flex;justify-content:space-around;margin:25px 0}
-.stats strong{display:block;font-size:19px}
-.stats small{color:#999}
-</style>
-</head>
-<body>
-<header>
-<div>
-<div class="logo">LOUD <span>Q.</span></div>
-<div class="tagline">YOUR WORLD. YOUR VOICE. BE LOUD.</div>
-</div>
-<button class="icon" onclick="show('messages')">✉</button>
-</header>
+  <dialog id="postDialog">
+    <form id="postForm" method="dialog">
+      <div class="dialog-heading">
+        <h2>Create a post</h2>
+        <button class="close-button" type="button" data-close-dialog aria-label="Close">&times;</button>
+      </div>
+      <textarea id="postText" maxlength="280" placeholder="What's on your mind?"></textarea>
+      <label class="upload-button" for="postMediaInput">&#128247; Add photo or video</label>
+      <input id="postMediaInput" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime">
+      <div id="postMediaPreview" class="media-preview" hidden></div>
+      <small class="upload-help">Images and videos up to 100 MB.</small>
+      <div class="dialog-actions">
+        <small id="characterCount">0 / 280</small>
+        <button class="action-button" type="submit">Post</button>
+      </div>
+    </form>
+  </dialog>
 
-<main>
-<section id="home" class="screen active">
-<div class="stories">
-<div class="story"><div class="circle">＋</div>Your story</div>
-<div class="story"><div class="circle">🔥</div>Alex</div>
-<div class="story"><div class="circle">😎</div>Mike</div>
-<div class="story"><div class="circle">💃</div>Sara</div>
-<div class="story"><div class="circle">🎧</div>Jay</div>
-<div class="story"><div class="circle">⭐</div>Chris</div>
-</div>
-<h2>What's happening? <span class="red">●</span></h2>
-<div class="post">
-<div class="posthead"><div class="avatar">L</div><div><div class="username">LOUD Q</div><div class="handle">@official_loudq</div></div><button class="follow">Follow</button></div>
-<div class="postimage"><span>BE LOUD.</span></div>
-<div class="posttext">Your world. Your voice. Your moment. Welcome to LOUD Q! 🔥</div>
-<div class="actions"><button onclick="like(this)">♡ <small>Like</small></button><button onclick="alert('Comments coming soon!')">♧ <small>Comment</small></button><button onclick="share()">↗ <small>Share</small></button></div>
-</div>
-<div class="post">
-<div class="posthead"><div class="avatar">A</div><div><div class="username">Alex Morgan</div><div class="handle">@alexm</div></div><button class="follow">Follow</button></div>
-<div class="postimage">🌍</div>
-<div class="posttext">Life is too short to stay silent. Make your voice heard! 🔥</div>
-<div class="actions"><button onclick="like(this)">♡ <small>Like</small></button><button onclick="alert('Comments coming soon!')">♧ <small>Comment</small></button><button onclick="share()">↗ <small>Share</small></button></div>
-</div>
-</section>
+  <dialog id="profileDialog">
+    <form id="profileForm" method="dialog">
+      <div class="dialog-heading">
+        <h2>Edit profile</h2>
+        <button class="close-button" type="button" data-close-dialog aria-label="Close">&times;</button>
+      </div>
+      <label>Name<input id="profileNameInput" type="text" maxlength="40" required></label>
+      <label>Username<input id="profileHandleInput" type="text" maxlength="30" pattern="[A-Za-z0-9_]+" required></label>
+      <button class="action-button" type="submit">Save</button>
+    </form>
+  </dialog>
 
-<section id="reels" class="screen">
-<h2>LOUD <span class="red">REELS</span></h2>
-<div class="video"><div style="font-size:55px">▶</div><h2>Short videos. BIG energy.</h2><p>Discover what's trending.</p><button onclick="like(this)">♡ Like</button></div>
-</section>
-
-<section id="explore" class="screen">
-<h2>Discover <span class="red">LOUD Q</span></h2>
-<input class="field" placeholder="Search people, hashtags, posts...">
-<div class="hero"><h1>🔥 TRENDING</h1><p>#LOUDQ &nbsp; #BELOUD &nbsp; #YOURWORLD</p></div>
-<h2>Explore the world</h2>
-<div class="postimage">🌍</div>
-</section>
-
-<section id="messages" class="screen">
-<h2>Your <span class="red">Messages</span></h2>
-<input class="field" placeholder="Search conversations...">
-<div class="chat"><div class="avatar">A</div><div><b>Alex Morgan</b><div class="handle">Start a conversation</div></div></div>
-<div class="chat"><div class="avatar">S</div><div><b>Sara</b><div class="handle">Start a conversation</div></div></div>
-<div class="chat"><div class="avatar">J</div><div><b>Jay</b><div class="handle">Start a conversation</div></div></div>
-<p style="padding:15px;color:#888;font-size:12px">Messaging will be connected to user accounts in a later development stage.</p>
-</section>
-
-<section id="profile" class="screen">
-<div class="profile">
-<div class="avatar">Q</div>
-<h2 style="margin:10px">Your LOUD Q Profile</h2>
-<p style="color:#999">@yourusername</p>
-<div class="stats">
-<div><strong>0</strong><small>Posts</small></div>
-<div><strong>0</strong><small>Followers</small></div>
-<div><strong>0</strong><small>Following</small></div>
-</div>
-<button class="actionbtn" onclick="alert('Profile editing coming soon!')">EDIT PROFILE</button>
-</div>
-</section>
-</main>
-
-<nav>
-<button class="active" onclick="show('home',this)"><b>⌂</b>Home</button>
-<button onclick="show('reels',this)"><b>▶</b>Reels</button>
-<button onclick="show('explore',this)"><b>⌕</b>Explore</button>
-<button onclick="show('messages',this)"><b>✉</b>Messages</button>
-<button onclick="show('profile',this)"><b>◉</b>Profile</button>
-</nav>
-
-<script>
-function show(id,btn){
-document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
-else document.querySelectorAll('nav button')[0].classList.add('active');
-window.scrollTo(0,0);
-}
-function like(btn){
-if(btn.dataset.liked){
-btn.innerHTML='♡ <small>Like</small>';
-delete btn.dataset.liked;
-}else{
-btn.innerHTML='❤️ <small>Liked</small>';
-btn.dataset.liked='yes';
-}
-}
-function share(){
-if(navigator.share){
-navigator.share({title:'LOUD Q',text:'Your world. Your voice. Be loud!'});
-}else{
-alert('LOUD Q - Your world. Your voice. Be loud!');
-}
-}
-</script>
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>LOUD Q</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif;padding-bottom:75px}
-header{padding:20px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252525;position:sticky;top:0;background:#080808;z-index:5}
-.logo{font-size:27px;font-weight:900;letter-spacing:-1px}
-.logo span{color:#ff263b}
-.icon{font-size:23px;background:none;border:0;color:white}
-.tagline{color:#999;font-size:10px;letter-spacing:2px;margin-top:4px}
-h2{font-size:19px;margin:20px 16px 12px}
-.stories{display:flex;gap:15px;overflow-x:auto;padding:12px 15px;border-bottom:1px solid #222}
-.story{text-align:center;min-width:61px;font-size:11px;color:#ccc}
-.circle{width:57px;height:57px;border-radius:50%;border:3px solid #ff263b;display:grid;place-items:center;font-size:23px;margin:auto auto 7px;background:#222}
-.post{margin:15px 12px;background:#151515;border-radius:13px;overflow:hidden;border:1px solid #292929}
-.posthead{display:flex;align-items:center;padding:13px;gap:10px}
-.avatar{width:38px;height:38px;border-radius:50%;background:#ff263b;display:grid;place-items:center;font-weight:bold}
-.username{font-weight:bold;font-size:13px}
-.handle{font-size:11px;color:#999;margin-top:3px}
-.follow{margin-left:auto;background:none;border:1px solid #ff263b;color:#ff4657;border-radius:20px;padding:7px 13px}
-.postimage{height:240px;background:linear-gradient(145deg,#31040b,#a20e24,#17070a);display:grid;place-items:center;font-size:48px;font-weight:900}
-.postimage span{color:white;text-shadow:0 3px 10px #000}
-.posttext{padding:12px 14px;font-size:13px;color:#ddd}
-.actions{display:flex;gap:20px;padding:0 14px 14px}
-.actions button{background:none;border:0;color:white;font-size:21px}
-.actions small{font-size:12px}
-nav{position:fixed;bottom:0;left:0;width:100%;background:#101010;border-top:1px solid #292929;display:flex;justify-content:space-around;padding:11px 2px calc(11px + env(safe-area-inset-bottom));z-index:10}
-nav button{background:none;border:0;color:#999;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
-nav button b{font-size:22px}
-nav button.active{color:#ff263b}
-.screen{display:none}
-.screen.active{display:block}
-.hero{margin:20px 15px;padding:24px 18px;background:linear-gradient(135deg,#340610,#111);border:1px solid #6b1422;border-radius:15px}
-.hero h1{font-size:32px;margin:0}
-.hero p{color:#ccc;font-size:12px;letter-spacing:2px}
-.red{color:#ff263b}
-.actionbtn{background:#ff263b;color:white;border:0;border-radius:22px;padding:12px 20px;font-weight:bold}
-.video{height:65vh;min-height:350px;margin:12px;border-radius:15px;background:linear-gradient(160deg,#390813,#111,#7d1022);display:flex;flex-direction:column;justify-content:flex-end;padding:20px}
-.video button{background:none;border:0;color:white;font-size:25px;text-align:left}
-.field{margin:12px 15px;padding:13px;background:#191919;border:1px solid #333;border-radius:10px;color:white;width:calc(100% - 30px)}
-.chat{padding:17px;border-bottom:1px solid #292929;display:flex;gap:12px;align-items:center}
-.profile{text-align:center;padding:30px 15px}
-.profile .avatar{width:85px;height:85px;font-size:30px;margin:auto auto 15px}
-.stats{display:flex;justify-content:space-around;margin:25px 0}
-.stats strong{display:block;font-size:19px}
-.stats small{color:#999}
-</style>
-</head>
-<body>
-<header>
-<div>
-<div class="logo">LOUD <span>Q.</span></div>
-<div class="tagline">YOUR WORLD. YOUR VOICE. BE LOUD.</div>
-</div>
-<button class="icon" onclick="show('messages')">✉</button>
-</header>
-
-<main>
-<section id="home" class="screen active">
-<div class="stories">
-<div class="story"><div class="circle">＋</div>Your story</div>
-<div class="story"><div class="circle">🔥</div>Alex</div>
-<div class="story"><div class="circle">😎</div>Mike</div>
-<div class="story"><div class="circle">💃</div>Sara</div>
-<div class="story"><div class="circle">🎧</div>Jay</div>
-<div class="story"><div class="circle">⭐</div>Chris</div>
-</div>
-<h2>What's happening? <span class="red">●</span></h2>
-<div class="post">
-<div class="posthead"><div class="avatar">L</div><div><div class="username">LOUD Q</div><div class="handle">@official_loudq</div></div><button class="follow">Follow</button></div>
-<div class="postimage"><span>BE LOUD.</span></div>
-<div class="posttext">Your world. Your voice. Your moment. Welcome to LOUD Q! 🔥</div>
-<div class="actions"><button onclick="like(this)">♡ <small>Like</small></button><button onclick="alert('Comments coming soon!')">♧ <small>Comment</small></button><button onclick="share()">↗ <small>Share</small></button></div>
-</div>
-<div class="post">
-<div class="posthead"><div class="avatar">A</div><div><div class="username">Alex Morgan</div><div class="handle">@alexm</div></div><button class="follow">Follow</button></div>
-<div class="postimage">🌍</div>
-<div class="posttext">Life is too short to stay silent. Make your voice heard! 🔥</div>
-<div class="actions"><button onclick="like(this)">♡ <small>Like</small></button><button onclick="alert('Comments coming soon!')">♧ <small>Comment</small></button><button onclick="share()">↗ <small>Share</small></button></div>
-</div>
-</section>
-
-<section id="reels" class="screen">
-<h2>LOUD <span class="red">REELS</span></h2>
-<div class="video"><div style="font-size:55px">▶</div><h2>Short videos. BIG energy.</h2><p>Discover what's trending.</p><button onclick="like(this)">♡ Like</button></div>
-</section>
-
-<section id="explore" class="screen">
-<h2>Discover <span class="red">LOUD Q</span></h2>
-<input class="field" placeholder="Search people, hashtags, posts...">
-<div class="hero"><h1>🔥 TRENDING</h1><p>#LOUDQ &nbsp; #BELOUD &nbsp; #YOURWORLD</p></div>
-<h2>Explore the world</h2>
-<div class="postimage">🌍</div>
-</section>
-
-<section id="messages" class="screen">
-<h2>Your <span class="red">Messages</span></h2>
-<input class="field" placeholder="Search conversations...">
-<div class="chat"><div class="avatar">A</div><div><b>Alex Morgan</b><div class="handle">Start a conversation</div></div></div>
-<div class="chat"><div class="avatar">S</div><div><b>Sara</b><div class="handle">Start a conversation</div></div></div>
-<div class="chat"><div class="avatar">J</div><div><b>Jay</b><div class="handle">Start a conversation</div></div></div>
-<p style="padding:15px;color:#888;font-size:12px">Messaging will be connected to user accounts in a later development stage.</p>
-</section>
-
-<section id="profile" class="screen">
-<div class="profile">
-<div class="avatar">Q</div>
-<h2 style="margin:10px">Your LOUD Q Profile</h2>
-<p style="color:#999">@yourusername</p>
-<div class="stats">
-<div><strong>0</strong><small>Posts</small></div>
-<div><strong>0</strong><small>Followers</small></div>
-<div><strong>0</strong><small>Following</small></div>
-</div>
-<button class="actionbtn" onclick="alert('Profile editing coming soon!')">EDIT PROFILE</button>
-</div>
-</section>
-</main>
-
-<nav>
-<button class="active" onclick="show('home',this)"><b>⌂</b>Home</button>
-<button onclick="show('reels',this)"><b>▶</b>Reels</button>
-<button onclick="show('explore',this)"><b>⌕</b>Explore</button>
-<button onclick="show('messages',this)"><b>✉</b>Messages</button>
-<button onclick="show('profile',this)"><b>◉</b>Profile</button>
-</nav>
-
-<script>
-function show(id,btn){
-document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
-else document.querySelectorAll('nav button')[0].classList.add('active');
-window.scrollTo(0,0);
-}
-function like(btn){
-if(btn.dataset.liked){
-btn.innerHTML='♡ <small>Like</small>';
-delete btn.dataset.liked;
-}else{
-btn.innerHTML='❤️ <small>Liked</small>';
-btn.dataset.liked='yes';
-}
-}
-function share(){
-if(navigator.share){
-navigator.share({title:'LOUD Q',text:'Your world. Your voice. Be loud!'});
-}else{
-alert('LOUD Q - Your world. Your voice. Be loud!');
-}
-}
-</script>
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>LOUD Q</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif;padding-bottom:75px}
-header{padding:20px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252525;position:sticky;top:0;background:#080808;z-index:5}
-.logo{font-size:27px;font-weight:900;letter-spacing:-1px}
-.logo span{color:#ff263b}
-.icon{font-size:23px;background:none;border:0;color:white}
-.tagline{color:#999;font-size:10px;letter-spacing:2px;margin-top:4px}
-h2{font-size:19px;margin:20px 16px 12px}
-.stories{display:flex;gap:15px;overflow-x:auto;padding:12px 15px;border-bottom:1px solid #222}
-.story{text-align:center;min-width:61px;font-size:11px;color:#ccc}
-.circle{width:57px;height:57px;border-radius:50%;border:3px solid #ff263b;display:grid;place-items:center;font-size:23px;margin:auto auto 7px;background:#222}
-.post{margin:15px 12px;background:#151515;border-radius:13px;overflow:hidden;border:1px solid #292929}
-.posthead{display:flex;align-items:center;padding:13px;gap:10px}
-.avatar{width:38px;height:38px;border-radius:50%;background:#ff263b;display:grid;place-items:center;font-weight:bold}
-.username{font-weight:bold;font-size:13px}
-.handle{font-size:11px;color:#999;margin-top:3px}
-.follow{margin-left:auto;background:none;border:1px solid #ff263b;color:#ff4657;border-radius:20px;padding:7px 13px}
-.postimage{height:240px;background:linear-gradient(145deg,#31040b,#a20e24,#17070a);display:grid;place-items:center;font-size:48px;font-weight:900}
-.postimage span{color:white;text-shadow:0 3px 10px #000}
-.posttext{padding:12px 14px;font-size:13px;color:#ddd}
-.actions{display:flex;gap:20px;padding:0 14px 14px}
-.actions button{background:none;border:0;color:white;font-size:21px}
-.actions small{font-size:12px}
-nav{position:fixed;bottom:0;left:0;width:100%;background:#101010;border-top:1px solid #292929;display:flex;justify-content:space-around;padding:11px 2px calc(11px + env(safe-area-inset-bottom));z-index:10}
-nav button{background:none;border:0;color:#999;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
-nav button b{font-size:22px}
-nav button.active{color:#ff263b}
-.screen{display:none}
-.screen.active{display:block}
-.hero{margin:20px 15px;padding:24px 18px;background:linear-gradient(135deg,#340610,#111);border:1px solid #6b1422;border-radius:15px}
-.hero h1{font-size:32px;margin:0}
-.hero p{color:#ccc;font-size:12px;letter-spacing:2px}
-.red{color:#ff263b}
-.actionbtn{background:#ff263b;color:white;border:0;border-radius:22px;padding:12px 20px;font-weight:bold}
-.video{height:65vh;min-height:350px;margin:12px;border-radius:15px;background:linear-gradient(160deg,#390813,#111,#7d1022);display:flex;flex-direction:column;justify-content:flex-end;padding:20px}
-.video button{background:none;border:0;color:white;font-size:25px;text-align:left}
-.field{margin:12px 15px;padding:13px;background:#191919;border:1px solid #333;border-radius:10px;color:white;width:calc(100% - 30px)}
-.chat{padding:17px;border-bottom:1px solid #292929;display:flex;gap:12px;align-items:center}
-.profile{text-align:center;padding:30px 15px}
-.profile .avatar{width:85px;height:85px;font-size:30px;margin:auto auto 15px}
-.stats{display:flex;justify-content:space-around;margin:25px 0}
-.stats strong{display:block;font-size:19px}
-.stats small{color:#999}
-</style>
-</head>
-<body>
-<header>
-<div>
-<div class="logo">LOUD <span>Q.</span></div>
-<div class="tagline">YOUR WORLD. YOUR VOICE. BE LOUD.</div>
-</div>
-<button class="icon" onclick="show('messages')">✉</button>
-</header>
-
-<main>
-<section id="home" class="screen active">
-<div class="stories">
-<div class="story"><div class="circle">＋</div>Your story</div>
-<div class="story"><div class="circle">🔥</div>Alex</div>
-<div class="story"><div class="circle">😎</div>Mike</div>
-<div class="story"><div class="circle">💃</div>Sara</div>
-<div class="story"><div class="circle">🎧</div>Jay</div>
-<div class="story"><div class="circle">⭐</div>Chris</div>
-</div>
-<h2>What's happening? <span class="red">●</span></h2>
-<div class="post">
-<div class="posthead"><div class="avatar">L</div><div><div class="username">LOUD Q</div><div class="handle">@official_loudq</div></div><button class="follow">Follow</button></div>
-<div class="postimage"><span>BE LOUD.</span></div>
-<div class="posttext">Your world. Your voice. Your moment. Welcome to LOUD Q! 🔥</div>
-<div class="actions"><button onclick="like(this)">♡ <small>Like</small></button><button onclick="alert('Comments coming soon!')">♧ <small>Comment</small></button><button onclick="share()">↗ <small>Share</small></button></div>
-</div>
-<div class="post">
-<div class="posthead"><div class="avatar">A</div><div><div class="username">Alex Morgan</div><div class="handle">@alexm</div></div><button class="follow">Follow</button></div>
-<div class="postimage">🌍</div>
-<div class="posttext">Life is too short to stay silent. Make your voice heard! 🔥</div>
-<div class="actions"><button onclick="like(this)">♡ <small>Like</small></button><button onclick="alert('Comments coming soon!')">♧ <small>Comment</small></button><button onclick="share()">↗ <small>Share</small></button></div>
-</div>
-</section>
-
-<section id="reels" class="screen">
-<h2>LOUD <span class="red">REELS</span></h2>
-<div class="video"><div style="font-size:55px">▶</div><h2>Short videos. BIG energy.</h2><p>Discover what's trending.</p><button onclick="like(this)">♡ Like</button></div>
-</section>
-
-<section id="explore" class="screen">
-<h2>Discover <span class="red">LOUD Q</span></h2>
-<input class="field" placeholder="Search people, hashtags, posts...">
-<div class="hero"><h1>🔥 TRENDING</h1><p>#LOUDQ &nbsp; #BELOUD &nbsp; #YOURWORLD</p></div>
-<h2>Explore the world</h2>
-<div class="postimage">🌍</div>
-</section>
-
-<section id="messages" class="screen">
-<h2>Your <span class="red">Messages</span></h2>
-<input class="field" placeholder="Search conversations...">
-<div class="chat"><div class="avatar">A</div><div><b>Alex Morgan</b><div class="handle">Start a conversation</div></div></div>
-<div class="chat"><div class="avatar">S</div><div><b>Sara</b><div class="handle">Start a conversation</div></div></div>
-<div class="chat"><div class="avatar">J</div><div><b>Jay</b><div class="handle">Start a conversation</div></div></div>
-<p style="padding:15px;color:#888;font-size:12px">Messaging will be connected to user accounts in a later development stage.</p>
-</section>
-
-<section id="profile" class="screen">
-<div class="profile">
-<div class="avatar">Q</div>
-<h2 style="margin:10px">Your LOUD Q Profile</h2>
-<p style="color:#999">@yourusername</p>
-<div class="stats">
-<div><strong>0</strong><small>Posts</small></div>
-<div><strong>0</strong><small>Followers</small></div>
-<div><strong>0</strong><small>Following</small></div>
-</div>
-<button class="actionbtn" onclick="alert('Profile editing coming soon!')">EDIT PROFILE</button>
-</div>
-</section>
-</main>
-
-<nav>
-<button class="active" onclick="show('home',this)"><b>⌂</b>Home</button>
-<button onclick="show('reels',this)"><b>▶</b>Reels</button>
-<button onclick="show('explore',this)"><b>⌕</b>Explore</button>
-<button onclick="show('messages',this)"><b>✉</b>Messages</button>
-<button onclick="show('profile',this)"><b>◉</b>Profile</button>
-</nav>
-
-<script>
-function show(id,btn){
-document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
-else document.querySelectorAll('nav button')[0].classList.add('active');
-window.scrollTo(0,0);
-}
-function like(btn){
-if(btn.dataset.liked){
-btn.innerHTML='♡ <small>Like</small>';
-delete btn.dataset.liked;
-}else{
-btn.innerHTML='❤️ <small>Liked</small>';
-btn.dataset.liked='yes';
-}
-}
-function share(){
-if(navigator.share){
-navigator.share({title:'LOUD Q',text:'Your world. Your voice. Be loud!'});
-}else{
-alert('LOUD Q - Your world. Your voice. Be loud!');
-}
-}
-</script>
-
-<script>
-  if ("serviceWorker" in navigator) {
-      window.addEventListener("load", function () {
-            navigator.serviceWorker.register("/service-worker.js")
-                    .then(function (registration) {
-                              console.log("LOUD Q Service Worker connected!");
-                                      })
-                                              .catch(function (error) {
-                                                        console.error("Service Worker failed:", error);
-                                                                });
-                                                                    });
-                                                                      }
-                                                                      </script>
-                                                                      
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
