@@ -1,5 +1,54 @@
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from "./supabase/config.js";
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
+const supabase = createClient(
+  'https://cpwgysasnmrfdimqlcuj.supabase.co',
+  'PASTE_YOUR_PUBLISHABLE_KEY_HERE'
+)
+
+const form = document.querySelector('#auth-form')
+const emailInput = document.querySelector('#email')
+const passwordInput = document.querySelector('#password')
+const status = document.querySelector('#auth-status')
+const signOutButton = document.querySelector('#sign-out')
+
+document.querySelector('#sign-in').addEventListener('click', async () => {
+  const { error } = await supabase.auth.signInWithPassword({
+    email: emailInput.value,
+    password: passwordInput.value,
+  })
+
+  status.textContent = error ? error.message : 'Signed in.'
+})
+
+document.querySelector('#sign-up').addEventListener('click', async () => {
+  const { data, error } = await supabase.auth.signUp({
+    email: emailInput.value,
+    password: passwordInput.value,
+  })
+
+  if (error) {
+    status.textContent = error.message
+  } else if (data.session) {
+    status.textContent = 'Account created and signed in.'
+  } else {
+    status.textContent = 'Account created. Check your email to confirm, then sign in.'
+  }
+})
+
+signOutButton.addEventListener('click', async () => {
+  const { error } = await supabase.auth.signOut()
+  status.textContent = error ? error.message : 'Signed out.'
+})
+
+supabase.auth.onAuthStateChange((_event, session) => {
+  form.hidden = Boolean(session)
+  signOutButton.hidden = !session
+
+  if (session) {
+    status.textContent = `Signed in as ${session.user.email}`
+  }
+})
 const POST_BUCKET = "loudq-posts";
 const VOICE_BUCKET = "loudq-voice";
 const MAX_POST_MEDIA_SIZE = 50 * 1024 * 1024;
