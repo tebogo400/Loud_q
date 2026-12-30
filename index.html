@@ -10,7 +10,29 @@
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body><section>
+  <h2>Sign in or create an account</h2>
+
+  <form id="auth-form">
+    <label>
+      Email
+      <input id="email" type="email" autocomplete="email" required>
+    </label>
+
+    <label>
+      Password
+      <input id="password" type="password" autocomplete="current-password" required>
+    </label>
+
+    <button id="sign-in" type="button">Sign in</button>
+    <button id="sign-up" type="button">Create account</button>
+  </form>
+
+  <p id="auth-status" role="status"></p>
+  <button id="sign-out" type="button" hidden>Sign out</button>
+</section>
+
+<script type="module" src="./app.js"></script>
   <header>
     <button class="brand" type="button" data-screen="home" aria-label="Go to home">
       <span class="logo">LOUD <span>Q.</span></span>
