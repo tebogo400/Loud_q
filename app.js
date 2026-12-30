@@ -363,7 +363,7 @@ postMediaInput.addEventListener("change", () => {
   if (file.size > MAX_POST_MEDIA_SIZE) {
     postMediaInput.value = "";
     preview.hidden = true;
-    showToast("Media files must be 100 MB or smaller");
+    showToast("Media files must be 50 MIB or smaller");
     return;
   }
   const media = document.createElement(file.type.startsWith("video/") ? "video" : "img");
@@ -387,7 +387,7 @@ document.getElementById("postForm").addEventListener("submit", async (event) => 
   let mediaType = null;
   if (file) {
     if (file.size > MAX_POST_MEDIA_SIZE) {
-      showToast("Media files must be 100 MB or smaller");
+      showToast("Media files must be 50 MIB or smaller");
       setBusy(button, false, "Post");
       return;
     }
