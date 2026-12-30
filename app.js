@@ -17,9 +17,7 @@ const emailInput = document.querySelector('#email')
 const passwordInput = document.querySelector('#password')
 const status = document.querySelector('#auth-status')
 const signOutButton = document.querySelector('#sign-out')
-
-
-})
+}
 
 document.querySelector('#sign-up').addEventListener('click', async () => {
   const { data, error } = await supabase.auth.signUp({
